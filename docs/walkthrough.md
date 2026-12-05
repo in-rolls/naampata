@@ -32,7 +32,7 @@ Use `surname="राम"` to request that exact spelling. A `roman=` search can 
 ```python
 households = bihar.jatis("ram", "block", district="araria", block="narpatganj")
 households.select(
-    ["jati_label", "records", "surname_records", "pct_of_surname"]
+    ["jati_label", "jati_households", "surname_households", "pct_of_surname"]
 ).to_pylist()
 ```
 
@@ -41,7 +41,7 @@ households.select(
 | Chamar | 1,506 | 1,521 | 99.01% |
 | Musahar | 10 | 1,521 | 0.66% |
 
-The displayed rows account for 1,516 households. The other five remain in the denominator. An empty result can mean the cell was withheld, the spelling had no match, or the source lacked coverage there.
+`jati_households` counts the households in one jati row. `surname_households` is the denominator shared by all rows for the surname and area. The displayed rows account for 1,516 households. The other five remain in the denominator. An empty result can mean the cell was withheld, the spelling had no match, or the source lacked coverage there.
 
 For the district, call `bihar.jatis("ram", "district", district="araria")`. For Bihar, call `bihar.jatis("ram")`. Each call reads the requested geographic level. The electoral and household results are the inputs for estimating adult jati probabilities. The reader currently returns observed counts and shares.
 

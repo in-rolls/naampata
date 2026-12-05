@@ -36,6 +36,8 @@ def pack(tmp_path):
         district=["araria"],
         surname=["chaudhary"],
         jati_code=["j"],
+        records=[75],
+        surname_records=[100],
     )
     write(
         tmp_path,
@@ -75,7 +77,20 @@ def test_name_query(pack):
     assert pack.jatis("chaudhary", "district", district=" ARARIA ")[
         "jati_label"
     ].to_pylist() == ["example"]
-    assert not pack.jatis("missing", "district").num_rows
+    for surname, expected in [("chaudhary", [(75, 100)]), ("missing", [])]:
+        rows = pack.jatis(surname, "district")
+        assert "records" not in rows.column_names
+        assert "surname_records" not in rows.column_names
+        assert (
+            list(
+                zip(
+                    rows["jati_households"].to_pylist(),
+                    rows["surname_households"].to_pylist(),
+                    strict=True,
+                )
+            )
+            == expected
+        )
 
 
 def test_discovery(pack):
@@ -154,5 +169,9 @@ def test_cli_reports_household_counts(pack):
     args = ["jatis", "chaudhary", str(pack.directory)]
     result = CliRunner().invoke(app, [*args, "--district", "araria"])
     assert result.exit_code == 0
+    assert result.stdout.splitlines()[0].split("\t")[2:4] == [
+        "jati_households",
+        "surname_households",
+    ]
     assert "j\texample\t75\t100\t75.00" in result.stdout
     assert CliRunner().invoke(app, [*args, "--block", "a"]).exit_code == 2

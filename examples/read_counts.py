@@ -46,7 +46,7 @@ def example(directory: Path) -> None:
     for row in counts.surnames("roll", surname="demo").to_pylist():
         print(f"{row['records']} of {row['area_total']} elector records")  # noqa: T201
     for row in counts.jatis("demo").to_pylist():
-        print(f"{row['jati_label']}: {row['records']} households")  # noqa: T201
+        print(f"{row['jati_label']}: {row['jati_households']} households")  # noqa: T201
 
 
 if __name__ == "__main__":

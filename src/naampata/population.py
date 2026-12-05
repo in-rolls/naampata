@@ -182,7 +182,9 @@ class Population:
             **where: Optional geographic restrictions.
 
         Returns:
-            Counts by recorded jati, with household and surname denominators.
+            jati_households counts households with this surname and recorded jati.
+            surname_households counts all households with this surname in the area,
+            including those in withheld jati cells.
         """
         filters = _geography("mahadalit", level, where, self.levels("mahadalit"))
         filters["surname"] = _text(surname)
@@ -192,6 +194,10 @@ class Population:
         labels = self.metadata["jati_labels"]
         names = pa.array(
             [labels[code] for code in table["jati_code"].to_pylist()], type=pa.string()
+        )
+        counts = {"records": "jati_households", "surname_records": "surname_households"}
+        table = table.rename_columns(
+            [counts.get(col, col) for col in table.column_names]
         )
         return table.append_column("jati_label", names)
 

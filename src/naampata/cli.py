@@ -37,11 +37,13 @@ def jatis(
     where = {k: v for k, v in (("district", district), ("block", block)) if v}
     level = "block" if block else "district" if district else "state"
     result = Population(pack).jatis(surname, level, **where)
-    typer.echo("jati_code\tjati_label\thouseholds\tsurname_households\tpct_of_surname")
+    typer.echo(
+        "jati_code\tjati_label\tjati_households\tsurname_households\tpct_of_surname"
+    )
     for row in result.to_pylist():
         typer.echo(
-            f"{row['jati_code']}\t{row['jati_label']}\t{row['records']}\t"
-            f"{int(row['surname_records'])}\t{row['pct_of_surname']:.2f}"
+            f"{row['jati_code']}\t{row['jati_label']}\t{row['jati_households']}\t"
+            f"{int(row['surname_households'])}\t{row['pct_of_surname']:.2f}"
         )
 
 
