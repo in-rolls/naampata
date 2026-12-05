@@ -19,10 +19,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - run: uv audit --locked
+
   ci:
+    needs: audit
     uses: gojiplus/py-canon/.github/workflows/reusable-ci.yml@cbbd23ce952c1d1590c3a1a6cc8d6307cf672db5 # v1.7.0
     with:
       wheel-import: naampata
       python-versions: '["3.13", "3.14"]'
       coverage-floor: 90
       run-preen: true
+      # GitHub dependency review requires Code Security on private repositories.
+      run-dependency-review: ${{ !github.event.repository.private }}
