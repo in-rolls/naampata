@@ -1,4 +1,4 @@
-"""Read two invented count tables through the Naampata API."""
+"""Read invented count and estimate tables through the Naampata API."""
 
 import json
 from pathlib import Path
@@ -18,6 +18,7 @@ def example(directory: Path) -> None:
     """
     manifest = {
         "schema_version": 1,
+        "adult_jati": {"assumed_adult_share": 0.544},
         "coverage": {source: [{"level": "state"}] for source in ("roll", "mahadalit")},
         "jati_labels": {"demo-a": "Example A", "demo-b": "Example B"},
     }
@@ -42,11 +43,33 @@ def example(directory: Path) -> None:
         ),
         households / "state.parquet",
     )
+    estimates = directory / "adult_jati"
+    estimates.mkdir()
+    members = [250, 150]
+    adults = [n * 68 / 125 for n in members]
+    pq.write_table(
+        pa.table(
+            {
+                "surname": ["demo", "demo"],
+                "jati_code": ["demo-a", "demo-b"],
+                "jati_households": [60, 40],
+                "jati_members": members,
+                "estimated_adults": adults,
+                "matched_electors": [600, 600],
+                "estimated_share": [n / 600 for n in adults],
+                "status": ["estimated", "estimated"],
+            }
+        ),
+        estimates / "state.parquet",
+    )
     counts = Population(directory)
     for row in counts.surnames("roll", surname="demo").to_pylist():
         print(f"{row['records']} of {row['area_total']} elector records")  # noqa: T201
     for row in counts.jatis("demo").to_pylist():
         print(f"{row['jati_label']}: {row['jati_households']} households")  # noqa: T201
+    for row in counts.estimate_jatis("demo").to_pylist():
+        share = row["estimated_share"]
+        print(f"{row['jati_label']}: {share:.1%} of demo electors")  # noqa: T201
 
 
 if __name__ == "__main__":
