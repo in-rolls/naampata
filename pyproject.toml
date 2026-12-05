@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "naampata"
-version = "0.1.0rc2"
+version = "0.1.0rc3"
 description = "Read Bihar surname frequencies and recorded jati shares by geography"
 readme = "README.md"
 license = "MIT"

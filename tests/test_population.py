@@ -175,3 +175,44 @@ def test_cli_reports_household_counts(pack):
     ]
     assert "j\texample\t75\t100\t75.00" in result.stdout
     assert CliRunner().invoke(app, [*args, "--block", "a"]).exit_code == 2
+
+
+def test_estimates_and_cli(pack):
+    from typer.testing import CliRunner
+
+    from naampata.cli import app
+
+    with pytest.raises(ValueError, match="lacks adult estimates"):
+        pack.estimate_jatis("demo")
+    pack.metadata["adult_jati"] = {"assumed_adult_share": 0.544}
+    (pack.directory / "manifest.json").write_text(json.dumps(pack.metadata))
+    write(
+        pack.directory,
+        "adult_jati/district.parquet",
+        district=["a", "b"],
+        surname=["demo"] * 2,
+        jati_code=["j"] * 2,
+        jati_members=[100, 80],
+        estimated_adults=[54.4, 43.52],
+        matched_electors=[200, None],
+        estimated_share=[0.272, None],
+        status=["estimated", "no_published_roll_match"],
+    )
+    assert pack.estimate_jatis(" DEMO ", "district", district=" A ")[
+        "estimated_share"
+    ].to_pylist() == [0.272]
+    missing = pack.estimate_jatis("missing", "district")
+    assert missing.num_rows == 0
+    assert missing.schema.field("jati_label").type == pa.string()
+    with pytest.raises(ValueError, match="state, district and block"):
+        pack.estimate_jatis("demo", "hamlet")
+    runner = CliRunner()
+    for district, tail in [
+        ("a", "200\t0.272\testimated"),
+        ("b", "\t\tno_published_roll_match"),
+    ]:
+        result = runner.invoke(
+            app, ["estimate-jatis", "demo", str(pack.directory), "--district", district]
+        )
+        assert result.exit_code == 0
+        assert result.stdout.strip().endswith(tail)

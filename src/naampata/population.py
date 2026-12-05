@@ -201,6 +201,40 @@ class Population:
         )
         return table.append_column("jati_label", names)
 
+    def estimate_jatis(
+        self, surname: str, level: str = "state", **where: str | int
+    ) -> pa.Table:
+        """Estimate covered jati shares among adults with the indexed surname.
+
+        Args:
+            surname: Exact Roman household surname matched to preferred roll renderings.
+            level: State, district or block.
+            **where: Optional geographic filters in the household source's spelling.
+
+        Returns:
+            Visible jati cells with reported members, estimated adults, matched
+            elector counts, a nullable share from zero to one, and estimate status.
+
+        Raises:
+            ValueError: This pack or geographic level lacks adult estimates.
+        """
+        if "adult_jati" not in self.metadata:
+            raise ValueError(
+                "This pack lacks adult estimates. Use a pack with adult_jati."
+            )
+        if level not in {"state", "district", "block"}:
+            raise ValueError("Adult estimates cover state, district and block")
+        filters = _geography("mahadalit", level, where, self.levels("mahadalit"))
+        filters["surname"] = _text(surname)
+        rows = _read(self.directory / "adult_jati" / f"{level}.parquet", filters)
+        labels = self.metadata["jati_labels"]
+        return rows.append_column(
+            "jati_label",
+            pa.array(
+                [labels[k] for k in rows["jati_code"].to_pylist()], type=pa.string()
+            ),
+        )
+
     def spellings(self, query: str) -> pa.Table:
         """Find attested spellings by observed form, Roman rendering or accepted anchor.
 
