@@ -23,6 +23,6 @@ jobs:
     uses: gojiplus/py-canon/.github/workflows/reusable-ci.yml@cbbd23ce952c1d1590c3a1a6cc8d6307cf672db5 # v1.7.0
     with:
       wheel-import: naampata
-      python-versions: '["3.11", "3.14"]'
+      python-versions: '["3.13", "3.14"]'
       coverage-floor: 90
       run-preen: true

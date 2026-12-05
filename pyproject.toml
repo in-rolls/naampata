@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Gaurav Sood", email = "contact@gsood.com" }]
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = ["pyarrow>=18.1", "typer>=0.29.2"]
 keywords = ["Bihar", "surnames", "jati", "electoral rolls"]
 classifiers = ["Development Status :: 4 - Beta", "Topic :: Scientific/Engineering :: Information Analysis", "Programming Language :: Python :: 3"]
@@ -24,7 +24,7 @@ Issues = "https://github.com/in-rolls/naampata/issues"
 
 [dependency-groups]
 dev = ["pre-commit>=4", "pydoclint>=0.7", "pyright>=1.1.390", "ruff>=0.14", {include-group = "test"}]
-docs = ["sphinx>=8", "furo", "myst-parser", "sphinx-copybutton", "py-canon @ git+https://github.com/gojiplus/py-canon@v1.7.0 ; python_version >= '3.13'"]
+docs = ["sphinx>=8", "furo", "myst-parser", "sphinx-copybutton", "py-canon @ git+https://github.com/gojiplus/py-canon@v1.7.0"]
 test = ["pytest>=8", "pytest-cov>=6"]
 
 [tool.uv.build-backend]
@@ -54,7 +54,7 @@ typeCheckingMode = "standard"
 
 [tool.ruff]
 line-length = 88
-target-version = "py311"
+target-version = "py313"
 
 [tool.ruff.lint]
 external = ["DOC"]
@@ -84,6 +84,3 @@ check-yield-types = false
 check-class-attributes = false
 allow-init-docstring = true
 exclude = '\.venv|tests|docs'
-
-[tool.uv.dependency-groups]
-docs = {requires-python = ">=3.13"}

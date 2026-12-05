@@ -4,7 +4,7 @@
 ```
 
 ```{toctree}
-:hidden:
 
+walkthrough
 api
 ```

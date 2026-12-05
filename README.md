@@ -4,7 +4,7 @@ Naampata reads Bihar surname counts at the state, district, and block levels. It
 
 ## Use the reader
 
-Install from a checkout with `python -m pip install .`. Run `python examples/read_counts.py` to try both lookups on invented data. For Bihar, supply the directory containing the extracted aggregate pack. The candidate data pack is held privately pending a decision on data redistribution.
+Use Python 3.13 or later. Install from a checkout with `python -m pip install .`. Run `python examples/read_counts.py` to try both lookups on invented data. For Bihar, supply the directory containing the extracted aggregate pack. The candidate data pack is held privately pending a decision on data redistribution.
 
 ```python
 from naampata import Population
@@ -23,6 +23,8 @@ naampata jatis ram bihar_counts --district araria --block narpatganj
 ```
 
 The Bihar pack requires at least 50 records for a surname in an area and at least five households for a displayed jati. It withholds additional cells when subtraction could reveal small counts. Percentages retain the full surname denominator, so visible shares can sum to less than 100%. Use `bihar.areas(source, "block", district="araria")` to discover each source’s block labels.
+
+The [API walkthrough](https://github.com/in-rolls/naampata/blob/main/docs/walkthrough.md) shows how to find block labels, interpret withheld counts, and look up spelling variants.
 
 ## Development
 
