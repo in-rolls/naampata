@@ -1,0 +1,54 @@
+"""Read two invented count tables through the Naampata API."""
+
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from naampata import Population
+
+
+def example(directory: Path) -> None:
+    """Create and query a miniature pack in a fresh directory.
+
+    Args:
+        directory: Empty temporary directory for the example tables.
+    """
+    manifest = {
+        "schema_version": 1,
+        "coverage": {source: [{"level": "state"}] for source in ("roll", "mahadalit")},
+        "jati_labels": {"demo-a": "Example A", "demo-b": "Example B"},
+    }
+    (directory / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    roll = directory / "roll/indexed/exact"
+    roll.mkdir(parents=True)
+    pq.write_table(
+        pa.table({"surname": ["demo"], "records": [600], "area_total": [2000]}),
+        roll / "state.parquet",
+    )
+    households = directory / "mahadalit/jati"
+    households.mkdir(parents=True)
+    pq.write_table(
+        pa.table(
+            {
+                "surname": ["demo", "demo"],
+                "jati_code": ["demo-a", "demo-b"],
+                "records": [60, 40],
+                "surname_records": [100, 100],
+                "pct_of_surname": [60.0, 40.0],
+            }
+        ),
+        households / "state.parquet",
+    )
+    counts = Population(directory)
+    for row in counts.surnames("roll", surname="demo").to_pylist():
+        print(f"{row['records']} of {row['area_total']} elector records")  # noqa: T201
+    for row in counts.jatis("demo").to_pylist():
+        print(f"{row['jati_label']}: {row['records']} households")  # noqa: T201
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory() as temporary:
+        example(Path(temporary))
