@@ -689,8 +689,8 @@ docs = ">=3.13"
 
 [package.metadata]
 requires-dist = [
-    { name = "pyarrow", specifier = ">=14" },
-    { name = "typer", specifier = ">=0.12" },
+    { name = "pyarrow", specifier = ">=18.1" },
+    { name = "typer", specifier = ">=0.29.2" },
 ]
 
 [package.metadata.requires-dev]
@@ -705,7 +705,7 @@ dev = [
 docs = [
     { name = "furo", marker = "python_full_version >= '3.13'" },
     { name = "myst-parser", marker = "python_full_version >= '3.13'" },
-    { name = "py-canon", marker = "python_full_version >= '3.13'", git = "https://github.com/gojiplus/py-canon?rev=v1" },
+    { name = "py-canon", marker = "python_full_version >= '3.13'", git = "https://github.com/gojiplus/py-canon?rev=v1.7.0" },
     { name = "sphinx", marker = "python_full_version >= '3.13'", specifier = ">=8" },
     { name = "sphinx-copybutton", marker = "python_full_version >= '3.13'" },
 ]
@@ -769,7 +769,7 @@ wheels = [
 [[package]]
 name = "py-canon"
 version = "1.7.0"
-source = { git = "https://github.com/gojiplus/py-canon?rev=v1#78e91365219af4f7cff5a096c3d1fe9b4e70acc9" }
+source = { git = "https://github.com/gojiplus/py-canon?rev=v1.7.0#cbbd23ce952c1d1590c3a1a6cc8d6307cf672db5" }
 dependencies = [
     { name = "packaging" },
 ]
