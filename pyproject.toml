@@ -19,6 +19,7 @@ classifiers = ["Development Status :: 4 - Beta", "Topic :: Scientific/Engineerin
 naampata = "naampata.cli:run"
 
 [project.urls]
+Documentation = "https://in-rolls.github.io/naampata/"
 Repository = "https://github.com/in-rolls/naampata"
 Issues = "https://github.com/in-rolls/naampata/issues"
 
