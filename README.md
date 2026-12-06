@@ -1,5 +1,8 @@
 # Naampata
 
+[![CI](https://github.com/in-rolls/naampata/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/in-rolls/naampata/actions/workflows/ci.yml?query=branch%3Amain)
+[![Documentation](https://img.shields.io/badge/docs-github.io-blue)](https://in-rolls.github.io/naampata/)
+
 Naampata estimates the share of adults with a given surname in Bihar who belong to each covered Scheduled Caste jati. The Mahadalit register supplies the households, their recorded jati and their reported family size. The 2020 electoral roll supplies the adult population denominator by surname and place.
 
 ## Use the reader
@@ -33,7 +36,7 @@ naampata jatis ram bihar_counts --district araria --block narpatganj
 
 The Bihar pack requires at least 50 records for a surname in an area and at least five households for a displayed jati. It withholds additional cells when subtraction could reveal small counts. Percentages retain the full surname denominator, so visible shares can sum to less than 100%. Use `bihar.areas(source, "block", district="araria")` to discover each source’s block labels.
 
-The [API walkthrough](https://github.com/in-rolls/naampata/blob/main/docs/walkthrough.md) shows how to find block labels, interpret withheld counts, and look up spelling variants.
+The [API walkthrough](https://in-rolls.github.io/naampata/walkthrough.html) shows how to find block labels, interpret withheld counts, and look up spelling variants.
 
 ## Development
 
